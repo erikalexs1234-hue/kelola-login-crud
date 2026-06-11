@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "username": "admin",
+    "email": "admin@alam.com",
+    "role": "Administrator"
+  },
+  {
+    "id": 2,
+    "username": "lestari",
+    "email": "lestari@bumi.com",
+    "role": "User"
+  }
+]
