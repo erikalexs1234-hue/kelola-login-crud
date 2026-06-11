@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Pengguna - Desain Alam</title>
+  <style>
+    /* --- DESIGN SYSTEM (Tema Alam & Responsif) --- */
+    :root {
+      --bg-earth: #f4f7f4;
+      --forest-green: #2d5a27;
+      --leaf-green: #478c3f;
+      --wood-brown: #8b5a2b;
+      --sand: #fbf9f5;
+      --text-dark: #2c3531;
+      --white: #ffffff;
+      --error-clay: #b22222;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-earth);
+      color: var(--text-dark);
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      background: var(--sand);
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(45, 90, 39, 0.08);
+    }
+
+    header {
+      margin-bottom: 30px;
+      border-bottom: 2px solid #e2ece0;
+      padding-bottom: 15px;
+    }
+
+    header h1 {
+      color: var(--forest-green);
+      font-size: 1.8rem;
+    }
+
+    /* --- FORM STYLES (Modular & Reuse) --- */
+    .form-card {
+      background: var(--white);
+      padding: 20px;
+      border-radius: 12px;
+      border-left: 5px solid var(--forest-green);
+      margin-bottom: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      align-items: flex-end;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--forest-green);
+    }
+
+    .form-control {
+      padding: 10px 14px;
+      border: 1px solid #ccd7c5;
+      border-radius: 8px;
+      background: var(--sand);
+      color: var(--text-dark);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      border-color: var(--leaf-green);
+      box-shadow: 0 0 0 3px rgba(71, 140, 63, 0.2);
+    }
+
+    /* --- BUTTONS (DRY & Konsisten) --- */
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary { background: var(--forest-green); color: var(--white); }
+    .btn-primary:hover { background: var(--leaf-green); }
+    
+    .btn-warning { background: var(--wood-brown); color: var(--white); }
+    .btn-warning:hover { background: #72461e; }
+
+    .btn-danger { background: var(--error-clay); color: var(--white); }
+    .btn-danger:hover { background: #8b1a1a; }
+
+    .btn-block { width: 100%; height: 42px; }
+
+    /* --- TABLE RESPONSIVE --- */
+    .table-responsive {
+      overflow-x: auto;
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 15px;
+      border-bottom: 1px solid #f0f5ee;
+    }
+
+    th {
+      background-color: #eaf2e8;
+      color: var(--forest-green);
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background-color: #fafdfa;
+    }
+
+    .action-badge {
+      display: flex;
+      gap: 8px;
+    }
+
+    .badge {
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      background: #eaf2e8;
+      color: var(--forest-green);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+      body { padding: 10px; }
+      .container { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>🌱 Manajemen Login & Pengguna</h1>
+    </header>
+
+    <section class="form-card">
+      <form id="userForm">
+        <input type="hidden" id="userId">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" class="form-control" placeholder="cth: rimba123" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" class="form-control" placeholder="cth: nama@alam.com" required>
+          </div>
+          <div class="form-group">
+            <label for="role">Role</label>
+            <select id="role" class="form-control" required>
+              <option value="User">User</option>
+              <option value="Administrator">Administrator</option>
+            </select>
+          </div>
+          <div>
+            <button type="submit" id="btnSubmit" class="btn btn-primary btn-block">Tambah Pengguna</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="userTableBody">
+          </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script>
+    // State Aplikasi
+    let users = [];
+    const JSON_URL = 'users.json';
+
+    // Elemen DOM
+    const userForm = document.getElementById('userForm');
+    const userIdInput = document.getElementById('userId');
+    const usernameInput = document.getElementById('username');
+    const emailInput = document.getElementById('email');
+    const roleInput = document.getElementById('role');
+    const btnSubmit = document.getElementById('btnSubmit');
+    const userTableBody = document.getElementById('userTableBody');
+
+    // 1. INIT DATA (Menggunakan Fetch & LocalStorage Fallback)
+    async function initApp() {
+      const localData = localStorage.getItem('alam_users');
+      
+      if (localData) {
+        users = JSON.parse(localData);
+      } else {
+        try {
+          // Mengambil data awal dari users.json menggunakan fetch
+          const response = await fetch(JSON_URL);
+          if (!response.ok) throw new Error('Gagal memuat dataset awal.');
+          users = await response.json();
+          saveToStorage();
+        } catch (error) {
+          console.warn("Membaca JSON langsung via browser (CORS). Menggunakan array kosong default.", error);
+          users = [];
+        }
+      }
+      renderTable();
+    }
+
+    // 2. REUSE & STORAGE UTILITY
+    function saveToStorage() {
+      localStorage.setItem('alam_users', JSON.stringify(users));
+      renderTable();
+    }
+
+    function resetForm() {
+      userForm.reset();
+      userIdInput.value = '';
+      btnSubmit.textContent = 'Tambah Pengguna';
+      btnSubmit.className = 'btn btn-primary btn-block';
+    }
+
+    // 3. READ: Tampilkan Data ke Tabel
+    function renderTable() {
+      userTableBody.innerHTML = '';
+      
+      if (users.length === 0) {
+        userTableBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color: var(--wood-brown);">Belum ada data pengguna.</td></tr>`;
+        return;
+      }
+
+      users.forEach(user => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>#${user.id}</td>
+          <td><strong>${escapeHtml(user.username)}</strong></td>
+          <td>${escapeHtml(user.email)}</td>
+          <td><span class="badge">${user.role}</span></td>
+          <td class="action-badge">
+            <button class="btn btn-warning" onclick="editUser(${user.id})" style="padding: 5px 10px; font-size:0.85rem;">Edit</button>
+            <button class="btn btn-danger" onclick="deleteUser(${user.id})" style="padding: 5px 10px; font-size:0.85rem;">Hapus</button>
+          </td>
+        `;
+        userTableBody.appendChild(tr);
+      });
+    }
+
+    // 4. CREATE & UPDATE (Handler Bersama - DRY)
+    userForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const id = userIdInput.value;
+      const userData = {
+        username: usernameInput.value.trim(),
+        email: emailInput.value.trim(),
+        role: roleInput.value
+      };
+
+      if (id) {
+        // UPDATE MODE
+        const index = users.findIndex(u => u.id == id);
+        if (index !== -1) {
+          users[index] = { id: parseInt(id), ...userData };
+        }
+      } else {
+        // CREATE MODE
+        const nextId = users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1;
+        users.push({ id: nextId, ...userData });
+      }
+
+      saveToStorage();
+      resetForm();
+    });
+
+    // 5. EDIT MODE (Populasi Data ke Form)
+    window.editUser = function(id) {
+      const user = users.find(u => u.id === id);
+      if (user) {
+        userIdInput.value = user.id;
+        usernameInput.value = user.username;
+        emailInput.value = user.email;
+        roleInput.value = user.role;
+        
+        btnSubmit.textContent = 'Simpan Perubahan';
+        btnSubmit.className = 'btn btn-warning btn-block';
+        usernameInput.focus();
+      }
+    }
+
+    // 6. DELETE
+    window.deleteUser = function(id) {
+      if (confirm('Apakah Anda yakin ingin menghapus pengguna ini?')) {
+        users = users.filter(u => u.id !== id);
+        saveToStorage();
+        if(userIdInput.value == id) resetForm(); // Reset jika sedang di-edit tapi dihapus
+      }
+    }
+
+    // Security Helper (XSS Protection)
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    // Jalankan aplikasi saat dokumen siap
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
